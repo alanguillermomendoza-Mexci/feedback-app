@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase/client'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import UserManagement from './UserManagement'
 
 type AdminUser = {
   id: string
@@ -497,8 +498,7 @@ export default function DashboardPage() {
                 <CardTitle>Contratistas ({contractors.length})</CardTitle>
               </CardHeader>
               <CardContent>
-                {contractors.length
-                 === 0 ? (
+                {contractors.length === 0 ? (
                   <p className="text-gray-500">No hay contratistas registrados.</p>
                 ) : (
                   <div className="overflow-x-auto">
@@ -539,14 +539,7 @@ export default function DashboardPage() {
 
         {/* GESTION DE USUARIOS SECTION */}
         {activeSection === 'users' && adminUser?.role === 'main_admin' && (
-          <Card>
-            <CardHeader>
-              <CardTitle>Gestion de Usuarios</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-gray-500">Seccion de usuarios - proximamente</p>
-            </CardContent>
-          </Card>
+          <UserManagement />
         )}
       </div>
     </div>
