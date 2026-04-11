@@ -4,16 +4,15 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { supabase } from '@/lib/supabase/client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 const schema = z.object({
-  client_id: z.string().min(1, 'Requerido'),
-  contractor_id: z.string().min(1, 'Requerido'),
+  client_id: z.string().min(1, 'Selecciona un cliente'),
+  contractor_id: z.string().min(1, 'Selecciona un contratista'),
   communication_rating: z.number().min(1).max(5),
   quality_rating: z.number().min(1).max(5),
   timeliness_rating: z.number().min(1).max(5),
@@ -28,6 +27,18 @@ export default function ClientFeedbackForm() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [clients, setClients] = useState<{ id: string; name: string }[]>([])
+  const [contractors, setContractors] = useState<{ id: string; name: string }[]>([])
+
+  useEffect(() => {
+    async function fetchData() {
+      const { data: clientData } = await supabase.from('clients').select('id, name')
+      const { data: contractorData } = await supabase.from('contractors').select('id, name')
+      if (clientData) setClients(clientData)
+      if (contractorData) setContractors(contractorData)
+    }
+    fetchData()
+  }, [])
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -48,7 +59,7 @@ export default function ClientFeedbackForm() {
   if (submitted) return (
     <div className="min-h-screen flex items-center justify-center">
       <Card className="w-full max-w-md text-center p-8">
-        <p className="text-2xl text-green-600 font-semibold">¡Gracias por tu feedback!</p>
+        <p className="text-2xl text-green-600 font-semibold">Gracias por tu feedback!</p>
       </Card>
     </div>
   )
@@ -63,30 +74,55 @@ export default function ClientFeedbackForm() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
 
             <div className="space-y-1">
-              <Label>ID del Cliente</Label>
-              <Input {...register('client_id')} />
+              <Label>Cliente</Label>
+              <select {...register('client_id')} className="w-full border rounded-md p-2 bg-white">
+                <option value="">Selecciona un cliente</option>
+                {clients.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name}</option>
+                ))}
+              </select>
               {errors.client_id && <p className="text-red-500 text-sm">{errors.client_id.message}</p>}
             </div>
 
             <div className="space-y-1">
-              <Label>ID del Contratista</Label>
-              <Input {...register('contractor_id')} />
+              <Label>Contratista</Label>
+              <select {...register('contractor_id')} className="w-full border rounded-md p-2 bg-white">
+                <option value="">Selecciona un contratista</option>
+                {contractors.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name}</option>
+                ))}
+              </select>
               {errors.contractor_id && <p className="text-red-500 text-sm">{errors.contractor_id.message}</p>}
             </div>
 
             <div className="space-y-1">
-              <Label>Comunicación (1-5)</Label>
-              <Input type="number" min={1} max={5} {...register('communication_rating', { valueAsNumber: true })} />
+              <Label>Comunicacion (1-5)</Label>
+              <select {...register('communication_rating', { valueAsNumber: true })} className="w-full border rounded-md p-2 bg-white">
+                <option value="">Selecciona</option>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
             </div>
 
             <div className="space-y-1">
               <Label>Calidad (1-5)</Label>
-              <Input type="number" min={1} max={5} {...register('quality_rating', { valueAsNumber: true })} />
+              <select {...register('quality_rating', { valueAsNumber: true })} className="w-full border rounded-md p-2 bg-white">
+                <option value="">Selecciona</option>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
             </div>
 
             <div className="space-y-1">
               <Label>Puntualidad (1-5)</Label>
-              <Input type="number" min={1} max={5} {...register('timeliness_rating', { valueAsNumber: true })} />
+              <select {...register('timeliness_rating', { valueAsNumber: true })} className="w-full border rounded-md p-2 bg-white">
+                <option value="">Selecciona</option>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
             </div>
 
             <div className="space-y-1">
@@ -100,7 +136,7 @@ export default function ClientFeedbackForm() {
             </div>
 
             <div className="space-y-1">
-              <Label>Áreas de mejora</Label>
+              <Label>Areas de mejora</Label>
               <Textarea {...register('areas_for_improvement')} rows={3} />
             </div>
 
