@@ -62,15 +62,15 @@ export default function ClientFeedbackForm() {
   }
 
   if (submitted) return (
-    <div className="min-h-screen flex items-center justify-center">
+    <div className="min-h-screen flex items-center justify-center bg-background">
       <Card className="w-full max-w-md text-center p-8">
-        <p className="text-2xl text-green-600 font-semibold">{t.thankYou}</p>
+        <p className="text-2xl text-green-400 font-semibold">{t.thankYou}</p>
       </Card>
     </div>
   )
 
   return (
-    <div className="min-h-screen bg-gray-50 py-10 px-4">
+    <div className="min-h-screen bg-background py-10 px-4">
       <Card className="max-w-lg mx-auto">
         <CardHeader>
           <CardTitle className="text-2xl">{t.clientFormTitle}</CardTitle>
@@ -80,7 +80,7 @@ export default function ClientFeedbackForm() {
 
             <div className="space-y-1">
               <Label>{t.client}</Label>
-              <select {...register('client_id')} className="w-full border rounded-md p-2 bg-white">
+              <select {...register('client_id')} className="w-full border border-border rounded-md p-2 bg-background text-foreground">
                 <option value="">{t.selectClient}</option>
                 {clients.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
@@ -91,7 +91,7 @@ export default function ClientFeedbackForm() {
 
             <div className="space-y-1">
               <Label>{t.contractor}</Label>
-              <select {...register('contractor_id')} className="w-full border rounded-md p-2 bg-white">
+              <select {...register('contractor_id')} className="w-full border border-border rounded-md p-2 bg-background text-foreground">
                 <option value="">{t.selectContractor}</option>
                 {contractors.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
@@ -102,7 +102,7 @@ export default function ClientFeedbackForm() {
 
             <div className="space-y-1">
               <Label>{t.communication}</Label>
-              <select {...register('communication_rating', { valueAsNumber: true })} className="w-full border rounded-md p-2 bg-white">
+              <select {...register('communication_rating', { valueAsNumber: true })} className="w-full border border-border rounded-md p-2 bg-background text-foreground">
                 <option value="">{t.select}</option>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <option key={n} value={n}>{n}</option>
@@ -112,7 +112,7 @@ export default function ClientFeedbackForm() {
 
             <div className="space-y-1">
               <Label>{t.quality}</Label>
-              <select {...register('quality_rating', { valueAsNumber: true })} className="w-full border rounded-md p-2 bg-white">
+              <select {...register('quality_rating', { valueAsNumber: true })} className="w-full border border-border rounded-md p-2 bg-background text-foreground">
                 <option value="">{t.select}</option>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <option key={n} value={n}>{n}</option>
@@ -122,7 +122,7 @@ export default function ClientFeedbackForm() {
 
             <div className="space-y-1">
               <Label>{t.timeliness}</Label>
-              <select {...register('timeliness_rating', { valueAsNumber: true })} className="w-full border rounded-md p-2 bg-white">
+              <select {...register('timeliness_rating', { valueAsNumber: true })} className="w-full border border-border rounded-md p-2 bg-background text-foreground">
                 <option value="">{t.select}</option>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <option key={n} value={n}>{n}</option>

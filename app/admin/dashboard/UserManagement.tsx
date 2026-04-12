@@ -175,7 +175,7 @@ export default function UserManagement() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="border-b bg-gray-50">
+                  <tr className="border-b bg-green-900/40">
                     <th className="text-left p-3">Nombre</th>
                     <th className="text-left p-3">Usuario</th>
                     <th className="text-left p-3">Email</th>
@@ -186,7 +186,7 @@ export default function UserManagement() {
                 </thead>
                 <tbody>
                   {adminUsers.map((u) => (
-                    <tr key={u.id} className="border-b hover:bg-gray-50">
+                    <tr key={u.id} className="border-b hover:bg-green-900/40">
                       <td className="p-3">{u.first_name} {u.last_name}</td>
                       <td className="p-3">{u.username}</td>
                       <td className="p-3">{u.email}</td>

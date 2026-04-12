@@ -238,50 +238,50 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-lg">Cargando...</p>
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <p className="text-lg text-foreground">Cargando...</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen flex bg-gray-100">
+    <div className="min-h-screen flex bg-background">
       {/* Sidebar */}
-      <div className="w-64 bg-white shadow-md flex flex-col">
-        <div className="p-4 border-b">
-          <p className="font-bold text-lg">Panel Admin</p>
-          <p className="text-sm text-gray-500">{adminUser?.first_name} {adminUser?.last_name}</p>
-          <p className="text-xs text-gray-400">{adminUser?.role === 'main_admin' ? 'Administrador Principal' : 'Administrador'}</p>
+      <div className="w-64 bg-card shadow-md flex flex-col border-r border-border">
+        <div className="p-4 border-b border-border">
+          <p className="font-bold text-lg text-foreground">Panel Admin</p>
+          <p className="text-sm text-muted-foreground">{adminUser?.first_name} {adminUser?.last_name}</p>
+          <p className="text-xs text-muted-foreground">{adminUser?.role === 'main_admin' ? 'Administrador Principal' : 'Administrador'}</p>
         </div>
         <nav className="flex-1 p-4 space-y-2">
           <button
             onClick={() => setActiveSection('feedback')}
-            className={`w-full text-left px-4 py-2 rounded ${activeSection === 'feedback' ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100'}`}
+            className={`w-full text-left px-4 py-2 rounded ${activeSection === 'feedback' ? 'bg-accent font-semibold text-accent-foreground' : 'hover:bg-accent/50 text-foreground'}`}
           >
             Feedback
           </button>
           <button
             onClick={() => setActiveSection('clients')}
-            className={`w-full text-left px-4 py-2 rounded ${activeSection === 'clients' ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100'}`}
+            className={`w-full text-left px-4 py-2 rounded ${activeSection === 'clients' ? 'bg-accent font-semibold text-accent-foreground' : 'hover:bg-accent/50 text-foreground'}`}
           >
             Clientes
           </button>
           <button
             onClick={() => setActiveSection('contractors')}
-            className={`w-full text-left px-4 py-2 rounded ${activeSection === 'contractors' ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100'}`}
+            className={`w-full text-left px-4 py-2 rounded ${activeSection === 'contractors' ? 'bg-accent font-semibold text-accent-foreground' : 'hover:bg-accent/50 text-foreground'}`}
           >
             Contratistas
           </button>
           {adminUser?.role === 'main_admin' && (
             <button
               onClick={() => setActiveSection('users')}
-              className={`w-full text-left px-4 py-2 rounded ${activeSection === 'users' ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100'}`}
+              className={`w-full text-left px-4 py-2 rounded ${activeSection === 'users' ? 'bg-accent font-semibold text-accent-foreground' : 'hover:bg-accent/50 text-foreground'}`}
             >
               Gestion de Usuarios
             </button>
           )}
         </nav>
-        <div className="p-4 border-t">
+        <div className="p-4 border-t border-border">
           <Button onClick={handleLogout} variant="outline" className="w-full">
             Cerrar Sesion
           </Button>
@@ -299,12 +299,12 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 {clientFeedback.length === 0 ? (
-                  <p className="text-gray-500">No hay feedback todavia.</p>
+                  <p className="text-muted-foreground">No hay feedback todavia.</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm border-collapse">
                       <thead>
-                        <tr className="border-b bg-gray-50">
+                        <tr className="border-b border-border bg-muted">
                           <th className="text-left p-3">Cliente</th>
                           <th className="text-left p-3">Contratista</th>
                           <th className="text-left p-3">Comunicacion</th>
@@ -318,7 +318,7 @@ export default function DashboardPage() {
                       </thead>
                       <tbody>
                         {clientFeedback.map((f) => (
-                          <tr key={f.id} className="border-b hover:bg-gray-50">
+                          <tr key={f.id} className="border-b border-border hover:bg-muted/50">
                             <td className="p-3">{f.clients?.name}</td>
                             <td className="p-3">{f.contractors?.name}</td>
                             <td className="p-3">{f.communication_rating}</td>
@@ -343,12 +343,12 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 {contractorFeedback.length === 0 ? (
-                  <p className="text-gray-500">No hay feedback todavia.</p>
+                  <p className="text-muted-foreground">No hay feedback todavia.</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm border-collapse">
                       <thead>
-                        <tr className="border-b bg-gray-50">
+                        <tr className="border-b border-border bg-muted">
                           <th className="text-left p-3">Contratista</th>
                           <th className="text-left p-3">Cliente</th>
                           <th className="text-left p-3">Comunicacion</th>
@@ -362,7 +362,7 @@ export default function DashboardPage() {
                       </thead>
                       <tbody>
                         {contractorFeedback.map((f) => (
-                          <tr key={f.id} className="border-b hover:bg-gray-50">
+                          <tr key={f.id} className="border-b border-border hover:bg-muted/50">
                             <td className="p-3">{f.contractors?.name}</td>
                             <td className="p-3">{f.clients?.name}</td>
                             <td className="p-3">{f.communication_rating}</td>
@@ -412,7 +412,7 @@ export default function DashboardPage() {
                   <Button onClick={handleAddClient}>Agregar</Button>
                 </div>
                 {clientFormError && <p className="text-red-500 text-sm mt-2">{clientFormError}</p>}
-                {clientFormSuccess && <p className="text-green-600 text-sm mt-2">{clientFormSuccess}</p>}
+                {clientFormSuccess && <p className="text-green-400 text-sm mt-2">{clientFormSuccess}</p>}
               </CardContent>
             </Card>
 
@@ -422,12 +422,12 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 {clients.length === 0 ? (
-                  <p className="text-gray-500">No hay clientes registrados.</p>
+                  <p className="text-muted-foreground">No hay clientes registrados.</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm border-collapse">
                       <thead>
-                        <tr className="border-b bg-gray-50">
+                        <tr className="border-b border-border bg-muted">
                           <th className="text-left p-3">Nombre</th>
                           <th className="text-left p-3">Email</th>
                           <th className="text-left p-3">Fecha de Registro</th>
@@ -436,7 +436,7 @@ export default function DashboardPage() {
                       </thead>
                       <tbody>
                         {clients.map((c) => (
-                          <tr key={c.id} className="border-b hover:bg-gray-50">
+                          <tr key={c.id} className="border-b border-border hover:bg-muted/50">
                             <td className="p-3">{c.name}</td>
                             <td className="p-3">{c.email || '-'}</td>
                             <td className="p-3">{new Date(c.created_at).toLocaleDateString()}</td>
@@ -489,7 +489,7 @@ export default function DashboardPage() {
                   <Button onClick={handleAddContractor}>Agregar</Button>
                 </div>
                 {contractorFormError && <p className="text-red-500 text-sm mt-2">{contractorFormError}</p>}
-                {contractorFormSuccess && <p className="text-green-600 text-sm mt-2">{contractorFormSuccess}</p>}
+                {contractorFormSuccess && <p className="text-green-400 text-sm mt-2">{contractorFormSuccess}</p>}
               </CardContent>
             </Card>
 
@@ -499,12 +499,12 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 {contractors.length === 0 ? (
-                  <p className="text-gray-500">No hay contratistas registrados.</p>
+                  <p className="text-muted-foreground">No hay contratistas registrados.</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm border-collapse">
                       <thead>
-                        <tr className="border-b bg-gray-50">
+                        <tr className="border-b border-border bg-muted">
                           <th className="text-left p-3">Nombre</th>
                           <th className="text-left p-3">Email</th>
                           <th className="text-left p-3">Fecha de Registro</th>
@@ -513,7 +513,7 @@ export default function DashboardPage() {
                       </thead>
                       <tbody>
                         {contractors.map((c) => (
-                          <tr key={c.id} className="border-b hover:bg-gray-50">
+                          <tr key={c.id} className="border-b border-border hover:bg-muted/50">
                             <td className="p-3">{c.name}</td>
                             <td className="p-3">{c.email || '-'}</td>
                             <td className="p-3">{new Date(c.created_at).toLocaleDateString()}</td>
