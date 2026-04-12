@@ -1,10 +1,13 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
+import { Resend } from 'resend'
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 )
+
+const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(request: NextRequest) {
   try {
@@ -59,6 +62,27 @@ export async function POST(request: NextRequest) {
       await supabaseAdmin.auth.admin.deleteUser(authUser.user.id)
       return NextResponse.json({ error: dbError.message }, { status: 400 })
     }
+
+    // Send email with credentials
+    const loginUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://feedback-app-blush-chi.vercel.app'
+
+    await resend.emails.send({
+      from: 'Feedback App <onboarding@resend.dev>',
+      to: email,
+      subject: 'Tu cuenta de administrador ha sido creada',
+      html: `
+        <h2>Bienvenido al sistema de Feedback</h2>
+        <p>Hola ${first_name},</p>
+        <p>Se ha creado una cuenta de administrador para ti. Aqui estan tus credenciales:</p>
+        <ul>
+          <li><strong>Email:</strong> ${email}</li>
+          <li><strong>Contrasena temporal:</strong> ${tempPassword}</li>
+        </ul>
+        <p>Por favor inicia sesion y cambia tu contrasena inmediatamente.</p>
+        <p><a href="${loginUrl}/admin/login">Iniciar Sesion</a></p>
+        <p>Saludos,<br/>El equipo de Feedback App</p>
+      `
+    })
 
     return NextResponse.json({
       success: true,
